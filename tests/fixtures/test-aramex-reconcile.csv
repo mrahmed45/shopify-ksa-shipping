@@ -1,0 +1,4 @@
+shopify_order_id,amount_collected,carrier_status
+1001,650.00,delivered
+1005,700.00,delivered
+9999,500.00,delivered

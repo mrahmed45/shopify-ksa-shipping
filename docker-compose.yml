@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ksa-shipping-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: shopify_ksa
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shopify_ksa"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ksa-shipping-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+      DATABASE_URL: postgres://postgres:postgres@db:5432/shopify_ksa
+      DATABASE_SSL: "false"
+      # Shopify / WhatsApp left blank -> automatic simulate mode for local demos.
+      SHOPIFY_STORE_DOMAIN: ""
+      SHOPIFY_ADMIN_ACCESS_TOKEN: ""
+      SHOPIFY_API_VERSION: "2024-10"
+      SHOPIFY_WEBHOOK_SECRET: ""
+      WHATSAPP_SIMULATE: "true"
+      COD_HIGH_VALUE_THRESHOLD: "500"
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:

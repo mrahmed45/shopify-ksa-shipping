@@ -1,0 +1,15 @@
+{
+  "id": 2001,
+  "name": "#2001",
+  "total_price": "650.00",
+  "currency": "SAR",
+  "customer": { "first_name": "Ahmed", "last_name": "Ali", "phone": "0501234567" },
+  "shipping_address": {
+    "name": "Ahmed Ali",
+    "address1": "King Fahd Rd",
+    "city": "Riyadh",
+    "zip": "12211",
+    "country_code": "SA",
+    "phone": "0501234567"
+  }
+}

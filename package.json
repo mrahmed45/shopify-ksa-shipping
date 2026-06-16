@@ -9,6 +9,9 @@
     "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
     "migrate": "node dist/db/migrate.js",
     "migrate:dev": "ts-node src/db/migrate.ts",
+    "seed": "node dist/db/seed.js",
+    "seed:dev": "ts-node src/db/seed.ts",
+    "demo": "bash tests/run-demo.sh",
     "lint": "eslint \"src/**/*.ts\"",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
